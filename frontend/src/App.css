@@ -1,0 +1,1452 @@
+/* 1. Font aur Global Reset */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+  --navy: #1e293b;
+  --blue: #2563eb;
+  --orange: #f59e0b;
+  --bg-color: #f1f5f9;
+  --white: #ffffff;
+  --text-main: #334155;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #82acd6;
+  background-image: url('https://i.pinimg.com/1200x/61/7f/88/617f8880b4e3aa09002d9abd41dc3a93.jpg'); /* Folder path ensure karein */
+  background-size: cover;          /* Poori screen par failane ke liye */
+  background-position: center;     /* Image ko center karne ke liye */
+  background-repeat: no-repeat;    /* Image dohrani na ho */
+  background-attachment: fixed;    /* Scroll karne par background stable rahe */
+  min-height: 100vh;
+}
+/* --- Home Layout Fix --- */
+.home-layout {
+  display: flex;
+  padding: 30px 4%;
+  gap: 30px;
+  background: #f1f5f9; /* Halka grey background */
+  min-height: 100vh;
+}
+
+/* Sidebar fix */
+.filters-sidebar {
+  width: 300px;
+  background: white;
+  padding: 25px;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+/* =========================================
+   MARKETPLACE UNLOCK BUTTON (TICK MARK)
+   ========================================= */
+.unlocked-badge {
+  background: #dcfce7; /* Light Green background */
+  color: #15803d; /* Dark Green text */
+  border: 1px solid #bbf7d0;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default; /* Ispe click nahi hoga ab */
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Jab Unlock ho toh ek chota animation aaye */
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================
+   MY LIBRARY PAGE STYLING
+   ========================================= */
+.library-container {
+  padding: 40px 8%;
+  background: #f8fafc;
+  min-height: 90vh;
+}
+
+.library-container h1 {
+  font-size: 32px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Library Card - Slightly different from Marketplace */
+.library-card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.library-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  border-color: #3b82f6;
+}
+
+.card-icon {
+  font-size: 40px;
+  background: #f1f5f9;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.library-card h3 {
+  font-size: 16px;
+  color: #1e293b;
+  margin-bottom: 15px;
+  height: 45px;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.view-btn {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Empty State Styling */
+.empty-library {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: 24px;
+  border: 2px dashed #e2e8f0;
+}
+
+.empty-library p {
+  color: #64748b;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+/* --- Promo Banner (Credit Booster) --- */
+.promo-banner {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  padding: 35px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.add-credit-btn {
+  background: #f59e0b; /* Golden Yellow */
+  color: #1e293b;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+/* --- API Note Cards Fix --- */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.note-card-modern {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.452);
+  transition: 0.3s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.note-card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+}
+
+.note-image {
+  width: 100%;
+  height: 200px;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.note-image img {
+  height: 100%;
+  object-fit: contain; /* Book covers ke liye best hai */
+  padding: 10px;
+}
+
+.note-details {
+  padding: 20px;
+}
+
+.note-details h3 {
+  font-size: 16px;
+  color: #1e293b;
+  margin-bottom: 8px;
+  height: 45px; /* Fixed height taaki cards align rahein */
+  overflow: hidden;
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.buy-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.slider-container {
+  padding: 15px 0;
+}
+
+.price-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.current-val {
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* --- Dynamic Navbar Styling --- */
+.dynamic-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(30, 41, 59, 0.8); /* Navy Blue with Transparency */
+  backdrop-filter: blur(15px); /* Glassmorphism Effect */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 0;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+}
+
+/* Logo Design */
+.nav-logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.nav-logo span {
+  color: #3b82f6; /* Modern Blue Accent */
+}
+
+/* Navigation Links */
+.nav-menu {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-item {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 5px 0;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: #ffffff;
+}
+
+/* Hover line effect */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #3b82f6;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after, .nav-item.active::after {
+  width: 100%;
+}
+
+/* Action Buttons */
+.upload-btn-dynamic {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.upload-btn-dynamic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* Dynamic Balance Badge */
+.dynamic-balance {
+  display: flex;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  align-items: center;
+}
+
+.balance-label {
+  background: #f59e0b;
+  color: white;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.balance-value {
+  color: #f59e0b;
+  padding: 0 15px;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.note-card, .filters-sidebar {
+  /* White background with high transparency blur */
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+}
+
+.balance-badge {
+  background: var(--orange);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+/* 3. Main Layout Structure */
+.home-layout {
+  display: flex;
+  align-items: flex-start; /* Yeh line sabse zaruri hai */
+  padding: 40px 6%;
+  gap: 30px;
+  min-height: 100vh; /* Taki page lamba rahe */
+}
+
+/* 4. Sidebar (Filters) */
+/* --- Sidebar Container Update --- */
+.filters-sidebar {
+  width: 280px;
+  background: white;
+  padding: 25px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Sidebar Header & Clear Button */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 15px;
+}
+
+.reset-btn {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.reset-btn:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* Filter Groups */
+.filter-group h5 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+/* Custom Select & Inputs */
+select.filter-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* Price Slider Styling */
+/* Button click hone par thoda dabbe (press effect) */
+.apply-filters-btn:active, .reset-btn:active {
+  transform: scale(0.95);
+}
+
+.filter-group {
+  width: 100%; /* Ensure group poori jagah le */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Apply Filter Button */
+.apply-filters-btn {
+  background: #1e293b;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.apply-filters-btn:hover {
+  background: #334155;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Container Header Fix --- */
+.container-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+.results-count {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* --- Global Input Styling --- */
+.filter-input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 5px;
+  border: 1.5px solid #e2e8f0; /* Soft border color */
+  border-radius: 12px;         /* Rounded corners like the image */
+  background-color: #f8fafc;   /* Very light gray background */
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #1e293b;
+  transition: all 0.3s ease;
+  box-sizing: border-box;      /* Ensures padding doesn't break width */
+}
+
+/* Jab user input par click kare (Focus) */
+.filter-input:focus {
+  outline: none;
+  background-color: #ffffff;   /* Pure white on focus */
+  border-color: #3b82f6;       /* Blue border on focus */
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); /* Soft blue glow */
+}
+
+/* Placeholder text color */
+.filter-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Sidebar ke andar ke dropdown ko target karne ka sabse powerful raasta */
+aside.filters-sidebar select.filter-input {
+  display: block !important;
+  width: 100% !important;
+  height: 45px !important;
+  background-color: #f8fafc !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 0 15px !important;
+  
+  /* Yeh 3 lines browser ka default look khatam karengi */
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  cursor: pointer !important;
+  outline: none !important;
+}
+
+/* Jab click karein toh blue border aaye (lekin modern wala) */
+aside.filters-sidebar select.filter-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+}
+
+.main-content h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+/* 5. Main Content & Grid (Horizontal Alignment Fix) */
+.main-content {
+  flex: 1;
+}
+.main-content h2 {
+  margin: 0;
+  padding-left: 10px; /* Thoda sa left margin taaki box se align ho jaye */
+}
+.cards-container h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 30px;
+  font-weight: 800;
+  color:black;
+}
+
+.notes-grid {
+  display: grid;
+  /* Ye line cards ko ek row mein align karegi */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ box-shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
+  gap: 25px;
+  width: 100%;
+}
+
+/* 6. Note Card Styling */
+.note-card {
+  background: var(--white);
+  border-radius: 20px;
+  border-color: #1e293b;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(22, 21, 21, 0.315);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+.note-card:hover {
+  transform: translateY(-8px);
+  box-shadow:0 10px 30px rgba(22, 21, 21, 0.63);
+}
+
+/* Cards ke bahr wala main box */
+.cards-container {
+  background: rgba(255, 255, 255, 0.9); /* Halka transparent white */
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.753); /* Soft shadow */
+  border: 1px solid rgba(8, 8, 8, 0.61);
+  backdrop-filter: blur(10px); /* Background image thodi blur dikhegi piche se */
+}
+
+/* Grid logic is box ke andar */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;   
+}
+
+.preview-box {
+  height: 180px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  border: 1px solid rgba(20, 17, 17, 0.13);
+}
+
+.card-content {
+  padding: 25px;
+}
+
+.card-content h4 {
+  margin: 0 0 20px 0;
+  font-size: 1.3rem;
+  color: var(--navy);
+}
+
+/* --- Logo Wrapper --- */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.05);
+}
+
+/* --- The CSS Icon --- */
+
+.logo-icon {
+  position: relative;
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.book-shape {
+  width: 18px;
+  height: 22px;
+  border: 2px solid white;
+  border-radius: 3px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px;
+}
+
+.book-shape .line {
+  width: 100%;
+  height: 2px;
+  background: white;
+  border-radius: 10px;
+}
+
+/* Chhota sparkle effect */
+.sparkle {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  background: #f59e0b;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: pulse 2s infinite;
+}
+
+/* --- Logo Text --- */
+.logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.logo-text span {
+  color: #3b82f6; /* Market part color */
+}
+
+/* Animation */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 7. Beautiful Unlock Button */
+/* Navbar ke right side wale buttons ka container */
+.nav-actions {
+  display: flex;
+  align-items: center; /* Vertical centering */
+  gap: 15px;           /* Button aur Credits ke beech ka gap */
+}
+
+/* Upload button ki styling ensure karein */
+.upload-btn-dynamic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;        /* Height fix karein taaki credits badge se match ho */
+  padding: 0 20px;
+  margin: 0;           /* Purana koi margin ho toh hata dein */
+}
+
+/* Credits badge ka container */
+.dynamic-balance {
+  display: flex;
+  align-items: center;
+  height: 40px;        /* Upload button ke barabar height */
+  margin: 0;
+}
+
+/* Dashboard*/
+
+/* =========================================
+   DASHBOARD MAIN LAYOUT
+   ========================================= */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #f1f5f9 0%, #f8fafc 100%);
+  padding: 30px 5%;
+  gap: 30px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- Sidebar Styling --- */
+.dashboard-sidebar {
+  width: 260px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  height: calc(100vh - 120px);
+  position: sticky;
+  top: 100px;
+}
+
+.user-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 20px;
+}
+
+.avatar-circle {
+  width: 45px;
+  height: 45px;
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.user-info-text h4 { margin: 0; font-size: 15px; color: #1e293b; }
+.user-id-badge { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 10px; color: #64748b; }
+
+.side-nav { flex: 1; }
+.side-link {
+  padding: 14px 18px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  color: #64748b;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.side-link:hover { background: #f8fafc; color: #2563eb; transform: translateX(5px); }
+.side-link.active {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.logout-btn {
+  margin-top: auto;
+  padding: 12px;
+  background: #fee2e2;
+  color: #ef4444;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.logout-btn:hover { background: #ef4444; color: white; }
+
+/* =========================================
+   MAIN CONTENT AREA
+   ========================================= */
+.dashboard-main { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+
+.section-container { animation: fadeIn 0.4s ease-out; }
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+.dashboard-header h1 { font-size: 28px; color: #1e293b; margin: 0; }
+.subtitle { color: #94a3b8; font-size: 14px; margin-top: 5px; }
+
+/* --- Table Styles --- */
+.table-card-modern {
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  border: 1px solid #f1f5f9;
+}
+.note-table { width: 100%; border-collapse: collapse; }
+.note-table th { text-align: left; padding: 15px; color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.note-table td { padding: 18px 15px; border-bottom: 1px solid #f8fafc; font-size: 14px; color: #334155; }
+
+.note-title-cell { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.file-icon-box { background: #eff6ff; color: #3b82f6; padding: 4px 8px; border-radius: 6px; font-size: 10px; }
+.rating-pill { background: #fffbeb; color: #d97706; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
+
+/* --- Earnings Banner --- */
+.payout-banner-premium {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  padding: 35px;
+  border-radius: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  margin-bottom: 30px;
+}
+.withdraw-glow-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+/* --- Settings Section --- */
+.settings-header-box { text-align: center; margin-bottom: 30px; }
+.big-avatar-ring {
+  width: 80px; height: 80px; background: #2563eb; color: white;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 36px; font-weight: 800; margin: 0 auto 15px;
+  border: 4px solid #eff6ff; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+.settings-card-modern {
+  background: white; padding: 35px; border-radius: 24px;
+  max-width: 600px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* =========================================
+   SCANNER MODAL
+   ========================================= */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px);
+  display: flex; justify-content: center; align-items: center; z-index: 3000;
+}
+.scanner-card {
+  background: white; padding: 40px; border-radius: 32px;
+  text-align: center; width: 340px; position: relative;
+  animation: modalPop 0.3s ease-out;
+}
+.qr-placeholder {
+  background: #f8fafc; padding: 25px; border-radius: 20px;
+  margin: 20px 0; position: relative; overflow: hidden;
+}
+.scan-line {
+  position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+  background: #3b82f6; box-shadow: 0 0 15px #3b82f6;
+  animation: scanning 2s infinite ease-in-out;
+}
+
+/* --- TOAST --- */
+.toast-card {
+  position: fixed; top: 30px; right: 30px; background: white;
+  padding: 15px 25px; border-radius: 16px; display: flex; align-items: center;
+  gap: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-left: 6px solid #22c55e;
+  z-index: 4000; animation: slideIn 0.5s forwards;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes scanning { 0%, 100% { top: 5%; } 50% { top: 95%; } }
+@keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(120%); } to { transform: translateX(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive Buttons */
+.upload-btn {
+  background: #2563eb; color: white; border: none; padding: 12px 24px;
+  border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s;
+}
+.upload-btn:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+/* =========================================
+   DYNAMIC LOGIN BUTTON (THE MAIN ACTION)
+   ========================================= */
+.login-submit-dynamic {
+  width: 100%;
+  position: relative;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+}
+
+/* Button Text and Icon */
+.login-submit-dynamic .arrow-icon {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* --- Hover Effects --- */
+.login-submit-dynamic:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 30px -8px rgba(37, 99, 235, 0.6);
+}
+
+.login-submit-dynamic:hover .arrow-icon {
+  transform: translateX(5px); /* Arrow thoda aage move karega */
+}
+
+/* --- Click Ripple Effect --- */
+.login-submit-dynamic:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 5px 10px rgba(37, 99, 235, 0.4);
+}
+
+/* --- Shine Animation (Background moving glow) --- */
+.login-submit-dynamic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.login-submit-dynamic:hover::before {
+  left: 100%;
+  transition: 0.6s;
+}
+
+/* =========================================
+   NAVBAR LOGIN BUTTON (IF DISPLAYED IN NAV)
+   ========================================= */
+.login-nav-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.login-nav-btn:hover {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+/* =========================================
+   LOGOUT BUTTON (NAVBAR DYNAMIC)
+   ========================================= */
+.logout-nav-btn {
+  background: rgba(239, 68, 68, 0.1); /* Very light red background */
+  color: #f87171; /* Soft red text */
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(4px);
+}
+
+/* Hover Effect: Button becomes solid red */
+.logout-nav-btn:hover {
+  background: #ef4444; /* Solid Red */
+  color: white;
+  border-color: #ef4444;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Click Effect */
+.logout-nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .logout-nav-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+/* --- Modern Login Layout --- */
+.login-container-new {
+  height: calc(100vh - 80px); /* Navbar ke niche fitting */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 20px;
+}
+
+.login-box-modern {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  min-height: 500px;
+}
+
+/* Left Section */
+.login-visual {
+  flex: 1;
+  background: linear-gradient(135deg, #2563eb 0%, #1e4ed8 100%);
+  color: white;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-visual h2 { font-size: 32px; margin-bottom: 15px; font-weight: 800; }
+.login-visual p { font-size: 16px; opacity: 0.9; line-height: 1.6; }
+
+.floating-paper-plane {
+  position: absolute;
+  bottom: 20%;
+  right: 10%;
+  font-size: 80px;
+  opacity: 0.2;
+  transform: rotate(-15deg);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Right Section Form */
+.login-form-area {
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: white;
+}
+
+.login-form-area h3 { font-size: 28px; color: #1e293b; margin-bottom: 8px; }
+.form-subtitle { color: #64748b; margin-bottom: 30px; font-size: 14px; }
+
+.input-group-dynamic { margin-bottom: 25px; }
+.input-group-dynamic label { display: block; margin-bottom: 8px; font-weight: 600; color: #334155; }
+
+.input-group-dynamic input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.input-group-dynamic input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+/* --- Dynamic Login Button --- */
+.login-submit-dynamic {
+  width: 100%;
+  padding: 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-submit-dynamic:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+}
+
+.login-submit-dynamic:active { transform: scale(0.98); }
+
+.secure-text {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-15deg); }
+  50% { transform: translateY(-20px) rotate(-10deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .login-box-modern { flex-direction: column; }
+  .login-visual { padding: 30px; }
+  .login-form-area { padding: 40px 30px; }
+}
+
+/* =========================================
+   MY LIBRARY PAGE LAYOUT
+   ========================================= */
+.library-container {
+  padding: 50px 8%;
+  background: #f8fafc; /* Halka sa off-white background */
+  min-height: 100vh;
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 20px;
+}
+
+.library-header h1 {
+  font-size: 32px;
+  color: #1e293b;
+  font-weight: 800;
+}
+
+.library-header p {
+  color: #64748b;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+/* Button to go back to Marketplace */
+.add-more-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.add-more-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* =========================================
+   LIBRARY GRID & CARDS
+   ========================================= */
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.library-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #e2e8f0;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.library-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  border-color: #2563eb;
+}
+
+/* Purchased Tag */
+.card-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card-icon-container {
+  height: 220px;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.lib-note-img {
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+}
+
+.lib-card-info {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.lib-card-info h3 {
+  font-size: 17px;
+  color: #1e293b;
+  margin-bottom: 8px;
+  height: 48px;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.lib-card-info p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+/* Actions in Card */
+.lib-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.view-btn {
+  flex: 1;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #1d4ed8;
+}
+
+.download-btn-mini {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  width: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.download-btn-mini:hover {
+  background: #e2e8f0;
+  transform: scale(1.05);
+}
+
+/* =========================================
+   EMPTY STATE (When no notes are unlocked)
+   ========================================= */
+.empty-library {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 100px 40px;
+  background: white;
+  border: 3px dashed #cbd5e1;
+  border-radius: 35px;
+  margin-top: 20px;
+}
+
+.empty-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.empty-library h2 {
+  font-size: 28px;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.empty-library p {
+  color: #64748b;
+  margin-bottom: 35px;
+  font-size: 18px;
+}
+
+.go-to-market-btn {
+  background: #1e293b;
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.go-to-market-btn:hover {
+  background: #334155;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}

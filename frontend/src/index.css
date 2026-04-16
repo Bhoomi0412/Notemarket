@@ -1,0 +1,163 @@
+/* --- Global Variables --- */
+:root {
+  --primary-navy: #1e293b;
+  --accent-blue: #2563eb;
+  --success-green: #22c55e;
+  --warning-orange: #f59e0b;
+  --light-gray: #f8fafc;
+  --border-color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--light-gray);
+  color: #334155;
+}
+
+/* --- Navbar Styling --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 5%;
+  background: white;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+  text-decoration: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #64748b;
+  margin-left: 20px;
+  font-weight: 500;
+}
+
+.balance-badge {
+  background: var(--warning-orange);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* --- Sidebar Layout --- */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+  background: white;
+  border-right: 1px solid var(--border-color);
+  padding: 20px 0;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 12px 25px;
+  color: #64748b;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+  background: #eff6ff;
+  color: var(--accent-blue);
+  border-right: 3px solid var(--accent-blue);
+}
+
+/* --- Marketplace / Home Grid --- */
+.home-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  padding: 20px;
+  gap: 30px;
+}
+
+.filters-box {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  height: fit-content;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* --- Note Card Styling --- */
+.note-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.preview-box {
+  height: 140px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.unlock-btn {
+  width: 100%;
+  background: var(--primary-navy);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* --- Tables & Lists --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+}
